@@ -1,0 +1,24 @@
+RAPPORT LA FALAISE DE L’AIGREMONT — modèle LaTeX
+
+1. Décompresser le ZIP et ouvrir le dossier entier dans VS Code.
+2. Installer MiKTeX (Windows) et l’extension LaTeX Workshop si nécessaire.
+3. Ouvrir main.tex et compiler (Ctrl+Alt+B), puis afficher le PDF (Ctrl+Alt+V).
+   La recette pdfLaTeX + Biber ne nécessite pas Perl.
+4. Rédiger dans les fichiers sections/ ; main.tex gère la mise en page.
+   Les sections 3, 4 et 5 sont à compléter (seuls les titres étaient présents
+   dans le sommaire du Word). Le texte existant a été conservé sans correction
+   de fond ni correction linguistique, sauf adaptation des renvois aux figures.
+5. Ajouter les images dans images/ et les références dans references.bib.
+6. Git : si un dépôt existe déjà, copier le contenu de ce dossier dans le dépôt
+   existant, sans supprimer .git. Vérifier git status avant le commit.
+   Sinon : git init, git add ., git commit -m "Conversion du Word en LaTeX".
+   Le .gitignore exclut main.pdf et les fichiers de compilation.
+
+Choix de conversion : police Latin Modern, page de garde sur une page,
+numérotation romaine, auteurs et date de la couverture repris dans le pied
+ de page (le Word comportait des pieds de page divergents), images réorganisées
+pour éviter les chevauchements, figures 2 et 3 selon les renvois du texte et la
+liste des figures du Word. Les tables sont régénérées automatiquement.
+Les signatures restent vierges. Les sources ont été transcrites sans vérifier
+les URL ni les informations bibliographiques. Le lien Swisstopo est tronqué dans
+le Word : vérifier et remplacer dans references.bib si nécessaire.

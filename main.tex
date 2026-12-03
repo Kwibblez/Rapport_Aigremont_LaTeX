@@ -1,0 +1,108 @@
+% Rapport HEIG-VD : modifier les informations ci-dessous puis les fichiers sections/.
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\frenchsetup{SmallCapsFigTabCaptions=false}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,left=2.5cm,right=2.5cm,top=3.1cm,bottom=2.7cm,headheight=40pt,headsep=12pt,footskip=37pt]{geometry}
+\usepackage{parskip}
+\usepackage{setspace}
+\setstretch{1.12}
+\usepackage{graphicx}
+\graphicspath{{images/}}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{booktabs,tabularx,amsmath,siunitx}
+\sisetup{output-decimal-marker={.}}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=authoryear,sorting=nyt,maxcitenames=2]{biblatex}
+\addbibresource{references.bib}
+\DeclareLabeldate{\field{date}\field{eventdate}\field{origdate}\literal{nodate}}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+% Informations du rapport (communes à toutes les pages)
+\newcommand{\titreRapport}{FALAISE DE L’AIGREMONT}
+\newcommand{\cours}{5IE7 : Sols et Roches 3}
+\newcommand{\moduleRapport}{5IE7 : Modélisation des dangers naturels -- Chutes de blocs}
+\newcommand{\auteurs}{Fardel Carine, Smith Daniella}
+\newcommand{\professeur}{Prof. Erika Prina Howald}
+\newcommand{\dateRapport}{Yverdon-les-Bains, le 17 janvier 2027}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[width=3.5cm]{logo_heig.png}}
+\fancyhead[R]{\small\bfseries \cours}
+\fancyfoot[L]{\footnotesize\begin{tabular}[t]{@{}l@{}}\dateRapport\\\auteurs\end{tabular}}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+% Tables numérotées selon le plan du Word.
+\makeatletter
+\newcommand{\tablefigures}{\section{Table des figures}\@starttoc{lof}}
+\newcommand{\tabletableaux}{\section{Table des tableaux}\@starttoc{lot}}
+\makeatother
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+    \thispagestyle{empty}
+    \noindent\includegraphics[width=5.5cm]{logo_heig.png}
+    \vfill
+    \begin{center}
+        {\Large\bfseries BSc en Génie territorial\par}
+        \vspace{0.6cm}
+        \rule{\textwidth}{0.6pt}\par
+        \vspace{0.4cm}
+        {\large \moduleRapport\par}
+        \vspace{0.35cm}
+        {\LARGE\bfseries \titreRapport\par}
+        \vspace{0.4cm}
+        \rule{\textwidth}{0.6pt}\par
+        \vspace{0.45cm}
+        \includegraphics[height=10.5cm,width=0.85\textwidth,keepaspectratio]{falaise_aigremont.jpg}\par
+        \captionsetup{hypcap=false}\captionof{figure}[Falaise d’Aigremont]{Falaise d’Aigremont. Zone sensible identifiées. (Auteur, 2026)}
+        \label{fig:couverture}
+        \vfill
+        {\large \auteurs\par}
+        \vspace{0.15cm}
+        \professeur\par
+        \dateRapport\par
+    \end{center}
+\end{titlepage}
+
+% Sommaire sans numéro apparent, puis corps du rapport en chiffres romains.
+\pagenumbering{gobble}
+\tableofcontents
+\clearpage
+\pagenumbering{Roman}
+\hypersetup{pageanchor=true}
+
+% Rédaction : ouvrir le fichier correspondant à la section à modifier.
+\input{sections/01_introduction}
+\clearpage
+\input{sections/02_analyse_site}
+\clearpage
+\input{sections/03_modelisation}
+\input{sections/04_resultats}
+\input{sections/05_discussion}
+\clearpage
+\input{sections/06_conclusion}
+\clearpage
+\input{sections/signatures}
+\clearpage
+\section{Bibliographie}
+% Toutes les références du Word sont conservées, même non citées.
+\nocite{*}
+\printbibliography[heading=none]
+\clearpage
+\tablefigures
+\tabletableaux
+\end{document}

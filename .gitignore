@@ -1,0 +1,23 @@
+# Fichiers générés par LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex.gz(busy)
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.tmp
+*.bak
+/main.pdf
+/build/
+/out/
+.DS_Store
+Thumbs.db
+desktop.ini
